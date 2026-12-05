@@ -39,6 +39,13 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 .mark:hover .m1{transform:rotate(45deg)}
 .mark:hover .m2{transform:scale(1.25)}
 .mark:hover .m3{transform:rotate(180deg)}
+.nav-r{display:flex;align-items:center;gap:8px}
+.lang{display:flex;gap:2px;padding:3px;min-height:40px;align-items:center;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(0,0,0,.25);color:var(--dim);font:inherit;cursor:pointer;transition:border-color .25s}
+.lang:hover{border-color:var(--ink)}
+.lang span{padding:5px 10px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.2;transition:background .25s,color .25s}
+.lang span.on{background:var(--ink);color:#000}
+html[lang=en] .name{font-family:Archivo,"Noto Sans SC",sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(48px,8vw,116px);letter-spacing:-.01em}
+html[lang=en] .name span{font-size:.24em}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 .nav ul a{display:block;padding:10px 14px;text-decoration:none;color:var(--dim);font-size:15px;border-radius:99px;transition:color .25s,background .25s}
 .nav ul a:hover,.nav ul a.on{color:var(--ink);background:#1a1a1a}
@@ -68,7 +75,7 @@ h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 .card.yi img{object-fit:contain;inset:8% 6% 22%;width:88%;height:70%}
 .card .cap{position:absolute;inset:auto 0 0;padding:44px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,0))}
 .card .cap b{display:block;font-family:Archivo,"Noto Sans SC",sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(15px,1.5vw,20px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .cap small{font-size:13px;color:#cfcdc7}
+.card .cap small{display:block;font-size:13px;color:#cfcdc7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @keyframes deal{from{transform:translateX(calc(var(--x)*var(--cw)*.4)) translateY(12%) rotate(0deg)}}
 
 /* works */
@@ -184,12 +191,15 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap
 @media(max-width:720px){
 .work,.work.flip{grid-template-columns:minmax(0,1fr)}
 .work.flip .media{order:0}
-.nav ul a{padding:10px 10px;font-size:14px}
+.nav ul a{padding:10px 8px;font-size:14px}
 .hcopy{grid-template-columns:minmax(0,1fr)}
 .who{margin-bottom:14px}
 }
 @media(max-width:600px){
 .nav .mark span{display:none}
+.nav{padding-inline:12px;gap:8px}
+.nav ul a{padding:10px 6px;font-size:13px}
+.lang span{padding:5px 8px}
 .skills{grid-template-columns:minmax(0,1fr)}
 .tl li{grid-template-columns:minmax(0,1fr);gap:8px}
 .hero{height:auto;min-height:0;padding-top:96px}
@@ -206,24 +216,27 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap
 <body>
 
 <nav class="nav" id="nav">
-  <a class="mark" href="#top" aria-label="回到顶部"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="none" stroke="#ecebe6" stroke-opacity=".28" stroke-width="1.5"/><rect class="m1" x="7" y="7" width="8" height="8" rx="1" fill="none" stroke="#ecebe6" stroke-width="2"/><circle class="m2" cx="17" cy="17" r="3.6" fill="#ecebe6"/><path class="m3" d="M23 19.5 28 27.5H18z" fill="#e3141c"/></svg><span>周煜轩</span></a>
+  <a class="mark" href="#top" data-ta="nav.top" aria-label="回到顶部"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="none" stroke="#ecebe6" stroke-opacity=".28" stroke-width="1.5"/><rect class="m1" x="7" y="7" width="8" height="8" rx="1" fill="none" stroke="#ecebe6" stroke-width="2"/><circle class="m2" cx="17" cy="17" r="3.6" fill="#ecebe6"/><path class="m3" d="M23 19.5 28 27.5H18z" fill="#e3141c"/></svg><span data-t="name">周煜轩</span></a>
+  <div class="nav-r">
   <ul>
-    <li><a href="#works">作品</a></li>
-    <li><a href="#skills">技能</a></li>
-    <li><a href="#about">经历</a></li>
-    <li><a href="#contact">联系</a></li>
+    <li><a href="#works" data-t="nav.works">作品</a></li>
+    <li><a href="#skills" data-t="nav.skills">技能</a></li>
+    <li><a href="#about" data-t="nav.about">经历</a></li>
+    <li><a href="#contact" data-t="nav.contact">联系</a></li>
   </ul>
+  <button class="lang" id="lang" type="button" aria-label="切换语言 / Switch language"><span data-l="zh">中</span><span data-l="en">EN</span></button>
+  </div>
 </nav>
 
 <header class="hero" id="top">
   <canvas class="field" id="field" aria-hidden="true"></canvas>
   <div class="hcopy">
-    <h1 class="name">周煜轩<span>HUNSABLE</span></h1>
+    <h1 class="name" data-h="hero.name">周煜轩<span>HUNSABLE</span></h1>
     <div class="side">
-      <p class="who"><b>开发 · 设计 · 策划</b> · 西南交通大学 / 利兹大学</p>
+      <p class="who" data-h="hero.who"><b>开发 · 设计 · 策划</b> · 西南交通大学 / 利兹大学</p>
       <div class="cta">
-        <a class="btn fill mag" href="#works">看作品 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
-        <a class="btn mag" href="#contact">联系我</a>
+        <a class="btn fill mag" href="#works"><span data-t="hero.view">看作品</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
+        <a class="btn mag" href="#contact" data-t="hero.contact">联系我</a>
       </div>
     </div>
   </div>
@@ -234,7 +247,7 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap
 <section class="band" id="works">
   <div class="wrap">
     <div class="sec-h">
-      <h2>作品</h2>
+      <h2 data-t="works.h">作品</h2>
     </div>
     <div id="workList"></div>
   </div>
@@ -243,8 +256,8 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap
 <section class="band" id="skills">
   <div class="wrap">
     <div class="sec-h">
-      <h2>技能</h2>
-      <p>熟悉程序开发、视觉设计、影音制作与三维建模，能把一个想法从策划、实现一路做到最终呈现。</p>
+      <h2 data-t="skills.h">技能</h2>
+      <p data-t="skills.p">熟悉程序开发、视觉设计、影音制作与三维建模，能把一个想法从策划、实现一路做到最终呈现。</p>
     </div>
     <div class="skills" id="skillGrid"></div>
     <div class="groups" id="groups"></div>
@@ -254,8 +267,8 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap
 <section class="band" id="about">
   <div class="wrap about">
     <div>
-      <h2>经历</h2>
-      <dl class="facts">
+      <h2 data-t="about.h">经历</h2>
+      <dl class="facts" data-h="about.facts">
         <dt>姓名</dt><dd>周煜轩</dd>
         <dt>性别</dt><dd>男</dd>
         <dt>学校</dt><dd>西南交通大学<br>利兹大学 University of Leeds</dd>
@@ -270,8 +283,8 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap
 <section class="band contact" id="contact">
   <div class="wrap">
     <div>
-      <h2>联系我</h2>
-      <p>感谢您抽出时间浏览我的作品。如有兴趣，欢迎通过以下方式与我联系，我会尽快回复。</p>
+      <h2 data-t="contact.h">联系我</h2>
+      <p data-t="contact.p">感谢您抽出时间浏览我的作品。如有兴趣，欢迎通过以下方式与我联系，我会尽快回复。</p>
     </div>
     <div class="clist" id="clist"></div>
   </div>
@@ -279,123 +292,185 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap
 </main>
 
 <footer>
-  <span>© 2026 周煜轩 Hunsable</span>
-  <span>作品图片均来自本人项目</span>
+  <span data-t="foot.c">© 2026 周煜轩 Hunsable</span>
+  <span data-t="foot.img">作品图片均来自本人项目</span>
 </footer>
 
 <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
-  <div class="case-bar"><b id="caseBar"></b><button class="x" id="caseClose" aria-label="关闭">✕</button></div>
+  <div class="case-bar"><b id="caseBar"></b><button class="x" id="caseClose" data-ta="ui.close" aria-label="关闭">✕</button></div>
   <div id="caseBody"></div>
 </div>
 
 <script>
 {
-/* ---------- content ---------- */
+/* ---------- content (zh / en) ---------- */
+const T={
+ zh:{"doc.title":"周煜轩 作品集","name":"周煜轩","nav.top":"回到顶部","nav.works":"作品","nav.skills":"技能","nav.about":"经历","nav.contact":"联系",
+  "hero.name":'周煜轩<span>HUNSABLE</span>',"hero.who":'<b>开发 · 设计 · 策划</b> · 西南交通大学 / 利兹大学',"hero.view":"看作品","hero.contact":"联系我",
+  "works.h":"作品","skills.h":"技能","skills.p":"熟悉程序开发、视觉设计、影音制作与三维建模，能把一个想法从策划、实现一路做到最终呈现。",
+  "about.h":"经历","about.facts":'<dt>姓名</dt><dd>周煜轩</dd><dt>性别</dt><dd>男</dd><dt>学校</dt><dd>西南交通大学<br>利兹大学 University of Leeds</dd><dt>专业</dt><dd>土木工程</dd><dt>兴趣方向</dt><dd>游戏程序、系统策划、技术美术、LLM 大模型</dd>',
+  "contact.h":"联系我","contact.p":"感谢您抽出时间浏览我的作品。如有兴趣，欢迎通过以下方式与我联系，我会尽快回复。",
+  "foot.c":"© 2026 周煜轩 Hunsable","foot.img":"作品图片均来自本人项目",
+  "ui.close":"关闭","ui.view":"查看","ui.details":"查看详情 →","ui.project":"查看项目","ui.role":"我负责：","ui.gal":"画面","ui.prev":"上一张","ui.next":"下一张","ui.nextw":"下一个：","ui.contact":"联系我","ui.copy":"复制","ui.copied":"已复制 ✓","ui.art":"主视觉"},
+ en:{"doc.title":"Yuxuan Zhou · Portfolio","name":"Yuxuan Zhou","nav.top":"Back to top","nav.works":"Work","nav.skills":"Skills","nav.about":"About","nav.contact":"Contact",
+  "hero.name":'Yuxuan Zhou<span>HUNSABLE</span>',"hero.who":'<b>Programming · Design · Systems</b> · Southwest Jiaotong University / University of Leeds',"hero.view":"View work","hero.contact":"Get in touch",
+  "works.h":"Work","skills.h":"Skills","skills.p":"Comfortable across programming, visual design, video, audio and 3D modelling, taking an idea from concept through implementation to a finished piece.",
+  "about.h":"About","about.facts":'<dt>Name</dt><dd>Yuxuan Zhou</dd><dt>Gender</dt><dd>Male</dd><dt>Universities</dt><dd>Southwest Jiaotong University<br>University of Leeds</dd><dt>Major</dt><dd>Civil Engineering</dd><dt>Interests</dt><dd>Game programming, systems design, technical art, large language models</dd>',
+  "contact.h":"Get in touch","contact.p":"Thank you for taking the time to look through my work. If you are interested, please reach me through the channels below and I will reply as soon as I can.",
+  "foot.c":"© 2026 Yuxuan Zhou · Hunsable","foot.img":"All images are from my own projects",
+  "ui.close":"Close","ui.view":"View","ui.details":"View details →","ui.project":"View project","ui.role":"My role: ","ui.gal":"Gallery","ui.prev":"Previous","ui.next":"Next","ui.nextw":"Next: ","ui.contact":"Get in touch","ui.copy":"Copy","ui.copied":"Copied ✓","ui.art":"key art"}
+};
 const CONTACT=[
-  {k:"邮箱",v:"3222651952@qq.com",note:"复制",copy:"3222651952@qq.com"},
-  {k:"QQ",v:"3222651952",note:"复制",copy:"3222651952"}
+  {k:{zh:"邮箱",en:"Email"},v:"3222651952@qq.com",copy:"3222651952@qq.com"},
+  {k:"QQ",v:"3222651952",copy:"3222651952"}
 ];
 const WORKS=[
-  {id:"push-to-kill",band:"#0c2433",acc:"#4fcfff",title:"PUSH TO KILL",sub:"推箱子 × 三消 · 解谜",tag:"2026 三教杯极限游戏开发大赛参赛作品",role:"主策 · 技术美术 · 程序",
-   desc:"把推箱子和三消结合在一起的箱庭解谜：把同色箱子推成一排就会消除，而每种颜色消除时都会引发不同的连锁效果。",
-   lead:"PUSH TO KILL 的核心是“推”与“消”：每推一步，横竖连成三个的同色箱子就会消除。红箱消除时会爆炸，清掉周围八格；蓝箱会把周围的箱子冻住；粉箱能清空整行或整列；绿箱两个就能消，像一阵风把它们吹散；冻住的箱子推不动也消不掉，只能用坚不可摧的黄箱去撞碎。玩家还能切换控制一个 2×2 的大型同伴，配合传送、交换、强制消除、临时缩小等技能，在一间间相连的箱庭里解开机关。每进入一个新房间都会记录检查点，走错了可以一步步撤销，也可以直接退回房间起点。",
-   chips:["推箱子","三消","解谜","Unity"],cls:"m-ptk",icon:"img/ptk-cover.png",
-   art:"img/ptk-cover.png",meta:[["我的角色","主策 · 技术美术 · 程序"],["赛事","2026 三教杯极限游戏开发大赛"],["类型","箱庭解谜 / 推箱子"],["核心玩法","推箱子 + 三消，五种颜色各有消除效果"],["其他机制","2×2 大型同伴、四种技能、机关门"],["系统","步数统计、撤销、房间检查点"]],
-   gal:[["img/ptk-cover.png","PUSH TO KILL"]]},
-  {id:"bubble-snake",band:"#21275a",acc:"#c3b4ff",title:"泡泡码特蛇",sub:"反向祖玛 · 贪吃蛇",tag:"2026 034 挑战参赛作品 · 主题“连接”",role:"主策 · 技术美术",
-   desc:"把祖玛反过来玩：泡泡蛇正慢慢滑向失败点，你要不停发射同色泡泡接在它身上，让它变长，把蛇头送到成功点。",
-   lead:"034 挑战规定游戏里只能用圆形、方块和三角这些基础图形，除了标题和成员名单，不能出现任何文字。主题是“连接”，于是我们把祖玛和贪吃蛇接在了一起：泡泡有多种颜色，只有同色才能相连；每连上三个，就会得到一个能接任何颜色的无色泡泡，用来开启新的颜色队列。整体是爵士酒吧的氛围，开始、退出和胜负全部用几何图形表达；泡泡撞击时有屏幕震动和粒子特效，音乐与音效使用 FMOD 制作。",
-   chips:["Game Jam","034 挑战","反向祖玛","FMOD"],cls:"m-bub",icon:"img/bubble-title.webp",
-   art:"img/bubble-title.webp",meta:[["我的角色","主策 · 技术美术"],["赛事","2026 034 挑战"],["主题","连接"],["限制","只用圆、方、三角，游戏内无文字"],["类型","休闲 / 射击消除"]],
-   gal:[["img/bubble-title.webp","标题画面：由泡泡组成的蛇，和只用几何图形表达的开始、设置与退出按钮"]]},
-  {id:"eyecho",band:"#191919",acc:"#ecebe6",title:"EYECHO",sub:"盲眼杀手 · 回声潜行",tag:"2025 TapTap 聚光灯游戏开发大赛参赛作品",role:"主程 · 系统策划",
-   desc:"玩家扮演一位失明的传奇杀手。视野被黑暗吞没，只能依靠回声定位敌人与场景，潜入酒店，干掉目标。",
-   lead:"在 EYECHO 里，你看不见任何东西，除非你发出声音。每一次回声都会短暂勾勒出墙壁、地砖和敌人的轮廓，你要靠这些转瞬即逝的线索找到目标。",
-   chips:["潜行","俯视角","回声定位"],cls:"m-eye",icon:"img/eyecho-logo.jpg",main:"img/eyecho-shot.png",ins:"img/eyecho-poster.jpg",
-   art:"img/eyecho-poster.jpg",meta:[["我的角色","主程 · 系统策划"],["赛事","2025 TapTap 聚光灯游戏开发大赛"],["类型","潜行 / 动作"],["视角","2D 俯视角"],["试玩","在 TapTap 搜索同名游戏 EYECHO"]],
-   gal:[["img/eyecho-shot.png","实机画面：回声勾勒出房间与持枪的敌人"],["img/eyecho-poster.jpg","宣传海报"],["img/eyecho-logo.jpg","标题 Logo：被一刀划破的眼睛"]]},
-  {id:"yiyu",band:"#2a0507",acc:"#ff6a6e",title:"异御",sub:"卡牌 · 塔防 · 肉鸽",tag:"2025 完美世界 X 三教杯极限游戏开发大赛参赛作品",role:"程序",
-   desc:"扮演一位失忆的王子，规划所剩不多的资源，重建自己的国家与防线，抵御不明生物的进攻。",
-   lead:"克苏鲁式的诡异氛围，撞上卡牌肉鸽的策略深度。每一波进攻之间的修整期里，木材、石材和食材都要精打细算，用有限的资源撑过下一波。",
-   chips:["卡牌","塔防","Roguelike","克苏鲁"],cls:"m-yi",icon:"img/yiyu-cover.png",main:"img/yiyu-shot1.png",ins:"img/yiyu-cover.png",
-   art:"img/yiyu-cover.png",contain:1,meta:[["我的角色","程序"],["赛事","2025 完美世界 X 三教杯极限游戏开发大赛"],["类型","卡牌塔防 / Roguelike"],["题材","克苏鲁"],["试玩","Demo 版本，可联系我获取"]],
-   gal:[["img/yiyu-shot1.png","开场剧情：“王上，欢迎回来……”"],["img/yiyu-shot2.png","实机画面"],["img/yiyu-cover.png","核心形象：注视一切的眼"]]}
+  {id:"push-to-kill",band:"#0c2433",acc:"#4fcfff",title:"PUSH TO KILL",
+   sub:{zh:"推箱子 × 三消 · 解谜",en:"Sokoban × Match-3 · Puzzle"},
+   tag:{zh:"2026 三教杯极限游戏开发大赛参赛作品",en:"Entry · 2026 Sanjiao Cup Extreme Game Dev Competition"},
+   role:{zh:"主策 · 技术美术 · 程序",en:"Lead Designer · Technical Artist · Programmer"},
+   desc:{zh:"把推箱子和三消结合在一起的箱庭解谜：把同色箱子推成一排就会消除，而每种颜色消除时都会引发不同的连锁效果。",
+         en:"A room-by-room puzzle game that fuses Sokoban with match-3: push boxes of one colour into a line and they clear, and every colour sets off its own chain reaction."},
+   lead:{zh:"PUSH TO KILL 的核心是“推”与“消”：每推一步，横竖连成三个的同色箱子就会消除。红箱消除时会爆炸，清掉周围八格；蓝箱会把周围的箱子冻住；粉箱能清空整行或整列；绿箱两个就能消，像一阵风把它们吹散；冻住的箱子推不动也消不掉，只能用坚不可摧的黄箱去撞碎。玩家还能切换控制一个 2×2 的大型同伴，配合传送、交换、强制消除、临时缩小等技能，在一间间相连的箱庭里解开机关。每进入一个新房间都会记录检查点，走错了可以一步步撤销，也可以直接退回房间起点。",
+         en:"PUSH TO KILL is built on two verbs: push and clear. After every move, three same-coloured boxes in a row or column are cleared. Red boxes explode and clear the eight surrounding tiles; blue boxes freeze their neighbours; pink boxes wipe an entire row or column; green boxes need only a pair and are blown away like a gust of wind. Frozen boxes can be neither pushed nor matched, and only an unbreakable yellow box can smash them. Players can also switch control to a 2×2 companion and use skills such as teleport, swap, force-clear and temporary shrink to solve mechanisms across a chain of connected rooms. Each new room saves a checkpoint, so mistakes can be undone step by step or rewound to the start of the room."},
+   chips:{zh:["推箱子","三消","解谜","Unity"],en:["Sokoban","Match-3","Puzzle","Unity"]},cls:"m-ptk",icon:"img/ptk-cover.png",art:"img/ptk-cover.png",
+   meta:{zh:[["我的角色","主策 · 技术美术 · 程序"],["赛事","2026 三教杯极限游戏开发大赛"],["类型","箱庭解谜 / 推箱子"],["核心玩法","推箱子 + 三消，五种颜色各有消除效果"],["其他机制","2×2 大型同伴、四种技能、机关门"],["系统","步数统计、撤销、房间检查点"]],
+         en:[["My role","Lead Designer · Technical Artist · Programmer"],["Event","2026 Sanjiao Cup Extreme Game Dev Competition"],["Genre","Room-based puzzle / Sokoban"],["Core loop","Sokoban + match-3; five colours, each with its own clear effect"],["Other mechanics","2×2 companion, four skills, door mechanisms"],["Systems","Move counter, undo, room checkpoints"]]},
+   gal:[["img/ptk-cover.png"]]},
+  {id:"bubble-snake",band:"#21275a",acc:"#c3b4ff",title:{zh:"泡泡码特蛇",en:"BUBBLE SNAKE"},
+   sub:{zh:"反向祖玛 · 贪吃蛇",en:"Reverse Zuma · Snake"},
+   tag:{zh:"2026 034 挑战参赛作品 · 主题“连接”",en:"Entry · 2026 034 Challenge · Theme: Connection"},
+   role:{zh:"主策 · 技术美术",en:"Lead Designer · Technical Artist"},
+   desc:{zh:"把祖玛反过来玩：泡泡蛇正慢慢滑向失败点，你要不停发射同色泡泡接在它身上，让它变长，把蛇头送到成功点。",
+         en:"Zuma played in reverse: a snake of bubbles creeps toward the fail point, and you keep firing matching bubbles onto it to make it longer until its head reaches the goal."},
+   lead:{zh:"034 挑战规定游戏里只能用圆形、方块和三角这些基础图形，除了标题和成员名单，不能出现任何文字。主题是“连接”，于是我们把祖玛和贪吃蛇接在了一起：泡泡有多种颜色，只有同色才能相连；每连上三个，就会得到一个能接任何颜色的无色泡泡，用来开启新的颜色队列。整体是爵士酒吧的氛围，开始、退出和胜负全部用几何图形表达；泡泡撞击时有屏幕震动和粒子特效，音乐与音效使用 FMOD 制作。",
+         en:"The 034 Challenge allows only basic shapes such as circles, squares and triangles, and no text in the game apart from the title and credits. The theme was Connection, so we connected Zuma and Snake: bubbles come in several colours and link only with their own colour, and every three links earn a colourless bubble that joins any colour and starts a new colour chain. The mood is a jazz bar, and starting, quitting, winning and losing are all expressed through geometry alone. Impacts trigger screen shake and particles, and the music and sound effects were built in FMOD."},
+   chips:{zh:["Game Jam","034 挑战","反向祖玛","FMOD"],en:["Game Jam","034 Challenge","Reverse Zuma","FMOD"]},cls:"m-bub",icon:"img/bubble-title.webp",art:"img/bubble-title.webp",
+   meta:{zh:[["我的角色","主策 · 技术美术"],["赛事","2026 034 挑战"],["主题","连接"],["限制","只用圆、方、三角，游戏内无文字"],["类型","休闲 / 射击消除"]],
+         en:[["My role","Lead Designer · Technical Artist"],["Event","2026 034 Challenge"],["Theme","Connection"],["Constraint","Circles, squares and triangles only; no in-game text"],["Genre","Casual / shoot-and-match"]]},
+   gal:[["img/bubble-title.webp"]]},
+  {id:"eyecho",band:"#191919",acc:"#ecebe6",title:"EYECHO",
+   sub:{zh:"盲眼杀手 · 回声潜行",en:"Blind assassin · Echolocation stealth"},
+   tag:{zh:"2025 TapTap 聚光灯游戏开发大赛参赛作品",en:"Entry · 2025 TapTap Spotlight Game Dev Competition"},
+   role:{zh:"主程 · 系统策划",en:"Lead Programmer · Systems Designer"},
+   desc:{zh:"玩家扮演一位失明的传奇杀手。视野被黑暗吞没，只能依靠回声定位敌人与场景，潜入酒店，干掉目标。",
+         en:"You play a legendary assassin who has lost his sight. Swallowed by darkness, you locate enemies and surroundings by echo alone, infiltrate a hotel and take out your target."},
+   lead:{zh:"在 EYECHO 里，你看不见任何东西，除非你发出声音。每一次回声都会短暂勾勒出墙壁、地砖和敌人的轮廓，你要靠这些转瞬即逝的线索找到目标。",
+         en:"In EYECHO you see nothing unless you make a sound. Each echo briefly sketches the outlines of walls, floor tiles and enemies, and you track down your target from these fleeting clues."},
+   chips:{zh:["潜行","俯视角","回声定位"],en:["Stealth","Top-down","Echolocation"]},cls:"m-eye",icon:"img/eyecho-logo.jpg",art:"img/eyecho-poster.jpg",
+   meta:{zh:[["我的角色","主程 · 系统策划"],["赛事","2025 TapTap 聚光灯游戏开发大赛"],["类型","潜行 / 动作"],["视角","2D 俯视角"],["试玩","在 TapTap 搜索同名游戏 EYECHO"]],
+         en:[["My role","Lead Programmer · Systems Designer"],["Event","2025 TapTap Spotlight Game Dev Competition"],["Genre","Stealth / action"],["View","2D top-down"],["Play","Search for EYECHO on TapTap"]]},
+   gal:[["img/eyecho-shot.png"],["img/eyecho-poster.jpg"],["img/eyecho-logo.jpg"]]},
+  {id:"yiyu",band:"#2a0507",acc:"#ff6a6e",title:{zh:"异御",en:"YIYU"},
+   sub:{zh:"卡牌 · 塔防 · 肉鸽",en:"Cards · Tower defence · Roguelike"},
+   tag:{zh:"2025 完美世界 X 三教杯极限游戏开发大赛参赛作品",en:"Entry · 2025 Perfect World × Sanjiao Cup Extreme Game Dev Competition"},
+   role:{zh:"程序",en:"Programmer"},
+   desc:{zh:"扮演一位失忆的王子，规划所剩不多的资源，重建自己的国家与防线，抵御不明生物的进攻。",
+         en:"As an amnesiac prince, you stretch dwindling resources to rebuild your kingdom and its defences against an onslaught of unknown creatures."},
+   lead:{zh:"克苏鲁式的诡异氛围，撞上卡牌肉鸽的策略深度。每一波进攻之间的修整期里，木材、石材和食材都要精打细算，用有限的资源撑过下一波。",
+         en:"Lovecraftian dread meets the strategic depth of a card roguelike. In the respite between waves, every unit of wood, stone and food has to be budgeted to survive the next assault."},
+   chips:{zh:["卡牌","塔防","Roguelike","克苏鲁"],en:["Cards","Tower defence","Roguelike","Lovecraftian"]},cls:"m-yi",icon:"img/yiyu-cover.png",art:"img/yiyu-cover.png",contain:1,
+   meta:{zh:[["我的角色","程序"],["赛事","2025 完美世界 X 三教杯极限游戏开发大赛"],["类型","卡牌塔防 / Roguelike"],["题材","克苏鲁"],["试玩","Demo 版本，可联系我获取"]],
+         en:[["My role","Programmer"],["Event","2025 Perfect World × Sanjiao Cup Extreme Game Dev Competition"],["Genre","Card tower defence / roguelike"],["Setting","Lovecraftian"],["Play","Demo available on request"]]},
+   gal:[["img/yiyu-shot1.png"],["img/yiyu-shot2.png"],["img/yiyu-cover.png"]]}
 ];
-const GROUPS={dev:["游戏开发","#e3141c"],art:["视觉设计","#111111"],av:["视频与音频","#2a7fb8"],plan:["策划与建模","#6a4fc4"]};
+const GROUPS={dev:[{zh:"游戏开发",en:"Game development"},"#e3141c"],art:[{zh:"视觉设计",en:"Visual design"},"#111111"],av:[{zh:"视频与音频",en:"Video & audio"},"#2a7fb8"],plan:[{zh:"策划与建模",en:"Design & modelling"},"#6a4fc4"]};
 const SKILLS=[
-  ["Un","Unity","游戏引擎与玩法实现","dev"],["Ps","Photoshop","美术绘制与图像处理","art"],
-  ["Pr","Premiere Pro","宣传片与视频剪辑","av"],["Ae","After Effects","动效与视觉特效","av"],
-  ["Au","Audition","音效与音频处理","av"],["Xm","Xmind","策划案与系统梳理","plan"],
-  ["Su","SketchUp","三维建模与场景推敲","plan"],["CAD","CAD","工程制图","plan"]
+  ["Un","Unity",{zh:"游戏引擎与玩法实现",en:"Game engine and gameplay programming"},"dev"],["Ps","Photoshop",{zh:"美术绘制与图像处理",en:"Illustration and image editing"},"art"],
+  ["Pr","Premiere Pro",{zh:"宣传片与视频剪辑",en:"Trailers and video editing"},"av"],["Ae","After Effects",{zh:"动效与视觉特效",en:"Motion graphics and visual effects"},"av"],
+  ["Au","Audition",{zh:"音效与音频处理",en:"Sound effects and audio editing"},"av"],["Xm","Xmind",{zh:"策划案与系统梳理",en:"Design documents and system mapping"},"plan"],
+  ["Su","SketchUp",{zh:"三维建模与场景推敲",en:"3D modelling and spatial studies"},"plan"],["CAD","CAD",{zh:"工程制图",en:"Technical drawing"},"plan"]
 ];
 const TL=[
-  {y:"2026",t:"三教杯极限游戏开发大赛",p:"参赛作品《PUSH TO KILL》"},
-  {y:"2026",t:"034 挑战 Game Jam",p:"参赛作品《泡泡码特蛇》"},
-  {y:"2025",t:"全国高校计算机大赛 网络挑战赛道",p:"西南赛区",prize:"三等奖",win:1},
-  {y:"2025",t:"TapTap 聚光灯游戏开发大赛",p:"参赛作品《EYECHO》"},
-  {y:"2025",t:"完美世界 X 三教杯极限游戏开发大赛",p:"参赛作品《异御》"},
-  {y:"2024",t:"腾讯 X 三教杯极限游戏开发大赛",p:"",prize:"最佳人气奖",win:1}
+  {y:"2026",t:{zh:"三教杯极限游戏开发大赛",en:"Sanjiao Cup Extreme Game Dev Competition"},p:{zh:"参赛作品《PUSH TO KILL》",en:"Entry: PUSH TO KILL"}},
+  {y:"2026",t:{zh:"034 挑战 Game Jam",en:"034 Challenge Game Jam"},p:{zh:"参赛作品《泡泡码特蛇》",en:"Entry: BUBBLE SNAKE"}},
+  {y:"2025",t:{zh:"全国高校计算机大赛 网络挑战赛道",en:"China Collegiate Computing Contest, Network Challenge Track"},p:{zh:"西南赛区",en:"Southwest Region"},prize:{zh:"三等奖",en:"Third Prize"},win:1},
+  {y:"2025",t:{zh:"TapTap 聚光灯游戏开发大赛",en:"TapTap Spotlight Game Dev Competition"},p:{zh:"参赛作品《EYECHO》",en:"Entry: EYECHO"}},
+  {y:"2025",t:{zh:"完美世界 X 三教杯极限游戏开发大赛",en:"Perfect World × Sanjiao Cup Extreme Game Dev Competition"},p:{zh:"参赛作品《异御》",en:"Entry: YIYU"}},
+  {y:"2024",t:{zh:"腾讯 X 三教杯极限游戏开发大赛",en:"Tencent × Sanjiao Cup Extreme Game Dev Competition"},prize:{zh:"最佳人气奖",en:"Most Popular Award"},win:1}
 ];
+const HAND=[["eyecho","2025","img/eyecho-poster.jpg","","center 30%"],["yiyu","2025","img/yiyu-cover.png","yi",""],["push-to-kill","2026","img/ptk-cover.png","","22% center"],["bubble-snake","2026","img/bubble-title.webp","","50% 40%"]];
+const ang=[-12,-4,4,12],xs=[-1.15,-.38,.38,1.15];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(pointer:fine)").matches;
+const autoLang=()=>(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";
+let lang=autoLang();
+try{const saved=localStorage.getItem("lang");if(saved==="zh"||saved==="en")lang=saved}catch(e){}
+const L=v=>v&&typeof v==="object"&&!Array.isArray(v)?v[lang]:v;
+const t=k=>T[lang][k];
 
 /* ---------- render ---------- */
-$("#workList").innerHTML=WORKS.map((w,i)=>`
+function bindTilt(){
+  if(!fine||reduce)return;
+  document.querySelectorAll(".media").forEach(m=>{
+    m.addEventListener("pointermove",e=>{const r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;m.style.setProperty("--ry",x*6+"deg");m.style.setProperty("--rx",-y*6+"deg")});
+    m.addEventListener("pointerleave",()=>{m.style.setProperty("--ry","0deg");m.style.setProperty("--rx","0deg")});
+  });
+}
+function render(){
+  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+  document.title=t("doc.title");
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll("[data-h]").forEach(el=>el.innerHTML=t(el.dataset.h));
+  document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.ta)));
+  document.querySelectorAll("#lang span").forEach(sp=>sp.classList.toggle("on",sp.dataset.l===lang));
+  $("#workList").innerHTML=WORKS.map((w,i)=>`
  <article class="work${i%2?" flip":""}" style="--band:${w.band};--acc:${w.acc}">
-  <div class="media ${w.cls}" tabindex="0" role="button" data-open="${w.id}" aria-label="查看 ${esc(w.title)} 详情">
-   <img class="icon" src="${w.icon}" alt="${esc(w.title)} 图标" loading="lazy">
-   <span class="open-tag">查看详情 →</span>${w.icon.endsWith(".svg")?'<span class="diag">玩法示意图</span>':""}
+  <div class="media ${w.cls}" tabindex="0" role="button" data-open="${w.id}" aria-label="${esc(t("ui.view")+" "+L(w.title))}">
+   <img class="icon" src="${w.icon}" alt="${esc(L(w.title))}" loading="lazy">
+   <span class="open-tag">${esc(t("ui.details"))}</span>
   </div>
   <div class="wtext">
-   <span class="tag">${esc(w.tag)}</span>
-   <h3 class="lat">${esc(w.title)}</h3>
-   <p class="sub">${esc(w.sub)}</p>
-   ${w.role?`<p class="role">我负责：<b>${esc(w.role)}</b></p>`:""}
-   <p class="d">${esc(w.desc)}</p>
-   <ul class="chips">${w.chips.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
-   <button class="more" data-open="${w.id}"><i>→</i>查看项目</button>
+   <span class="tag">${esc(L(w.tag))}</span>
+   <h3 class="lat">${esc(L(w.title))}</h3>
+   <p class="sub">${esc(L(w.sub))}</p>
+   <p class="role">${esc(t("ui.role"))}<b>${esc(L(w.role))}</b></p>
+   <p class="d">${esc(L(w.desc))}</p>
+   <ul class="chips">${L(w.chips).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+   <button class="more" data-open="${w.id}"><i>→</i>${esc(t("ui.project"))}</button>
   </div>
  </article>`).join("");
-
-$("#skillGrid").innerHTML=SKILLS.map(([a,n,d,g])=>`
- <div class="sk"><span class="ic" style="color:${GROUPS[g][1]}">${a}</span><h3>${n}</h3><p>${d}</p></div>`).join("");
-$("#groups").innerHTML=Object.values(GROUPS).map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join("");
-
-$("#timeline").innerHTML=TL.map(e=>`
- <li class="${e.win?"win":""}"><span class="y">${e.y}</span><div><h3>${esc(e.t)}</h3>${e.p?`<p>${esc(e.p)}</p>`:""}${e.prize?`<span class="prize">${esc(e.prize)}</span>`:""}</div></li>`).join("");
-
-$("#clist").innerHTML=CONTACT.map((c,i)=>c.href
- ?`<a class="crow" href="${c.href}" target="_blank" rel="noopener"><span><small>${c.k}</small>${esc(c.v)}</span><em>${c.note} ↗</em></a>`
- :`<button class="crow" data-copy="${i}"><span><small>${c.k}</small>${esc(c.v)}</span><em>${c.copy?c.note:""}</em></button>`).join("");
-document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
-  const c=CONTACT[+b.dataset.copy];if(!c.copy)return;
-  const em=b.querySelector("em");
-  try{await navigator.clipboard.writeText(c.copy);em.textContent="已复制 ✓"}catch(e){em.textContent=c.copy}
-  setTimeout(()=>em.textContent=c.note,1800);
-}));
+  $("#skillGrid").innerHTML=SKILLS.map(([a,n,d,g])=>`
+ <div class="sk"><span class="ic" style="color:${GROUPS[g][1]}">${a}</span><h3>${n}</h3><p>${esc(L(d))}</p></div>`).join("");
+  $("#groups").innerHTML=Object.values(GROUPS).map(([n,c])=>`<span style="--c:${c}">${esc(L(n))}</span>`).join("");
+  $("#timeline").innerHTML=TL.map(e=>`
+ <li class="${e.win?"win":""}"><span class="y">${e.y}</span><div><h3>${esc(L(e.t))}</h3>${e.p?`<p>${esc(L(e.p))}</p>`:""}${e.prize?`<span class="prize">${esc(L(e.prize))}</span>`:""}</div></li>`).join("");
+  $("#clist").innerHTML=CONTACT.map((c,i)=>`<button class="crow" data-copy="${i}"><span><small>${esc(L(c.k))}</small>${esc(c.v)}</span><em>${esc(t("ui.copy"))}</em></button>`).join("");
+  $("#deck").innerHTML=HAND.map(([id,y,src,cls,pos],i)=>{const w=WORKS.find(x=>x.id===id);return `<button class="card ${cls}" style="--i:${i};--a:${ang[i]};--x:${xs[i]}" data-open="${id}" aria-label="${esc(t("ui.view")+" "+L(w.title))}"><img src="${src}" alt="" style="${pos?"object-position:"+pos:""}"><span class="cap"><b>${esc(L(w.title))}</b><small>${y} · ${esc(L(w.sub))}</small></span></button>`}).join("");
+  bindTilt();
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
+  const c=CONTACT[+b.dataset.copy],em=b.querySelector("em");
+  try{await navigator.clipboard.writeText(c.copy);em.textContent=t("ui.copied")}catch(err){em.textContent=c.copy}
+  setTimeout(()=>em.textContent=t("ui.copy"),1800);
+});
+render();
 
 /* ---------- case overlay ---------- */
 const cs=$("#case"),body=$("#caseBody");
-let lastFocus=null;
+let lastFocus=null,openId=null;
 function openCase(id,push){
   const w=WORKS.find(x=>x.id===id);if(!w)return;
   lastFocus=document.activeElement;
-  $("#caseBar").textContent=w.title;cs.style.setProperty("--band",w.band);cs.style.setProperty("--acc",w.acc);
+  $("#caseBar").textContent=L(w.title);openId=id;cs.style.setProperty("--band",w.band);cs.style.setProperty("--acc",w.acc);
   body.innerHTML=`
   <section class="band"><div class="wrap case-hero">
-   <div class="art${w.contain?" contain":""}" style="${w.contain?"background:radial-gradient(circle,#a30d13,#2a0204 75%)":""}"><img src="${w.art}" alt="${esc(w.title)} 主视觉"></div>
-   <div><span class="tag" style="color:var(--acc,var(--red));font-size:14px">${esc(w.tag)}</span>
-    <h2 id="caseTitle" class="lat">${esc(w.title)}</h2>
-    <p class="lead">${esc(w.lead)}</p>
-    <dl class="meta">${w.meta.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>
+   <div class="art${w.contain?" contain":""}" style="${w.contain?"background:radial-gradient(circle,#a30d13,#2a0204 75%)":""}"><img src="${w.art}" alt="${esc(L(w.title)+" "+t("ui.art"))}"></div>
+   <div><span class="tag" style="color:var(--acc,var(--red));font-size:14px">${esc(L(w.tag))}</span>
+    <h2 id="caseTitle" class="lat">${esc(L(w.title))}</h2>
+    <p class="lead">${esc(L(w.lead))}</p>
+    <dl class="meta">${L(w.meta).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>
   </div></section>
   ${w.gal.some(g=>g[0]!==w.art)?`<section class="band" style="padding-top:0"><div class="wrap">
-   <div class="gal-h"><h3>画面</h3><div class="gbtn"${w.gal.length<2?" hidden":""}><button data-g="-1" aria-label="上一张">←</button><button data-g="1" aria-label="下一张">→</button></div></div>
-   <div class="gal" id="gal" tabindex="0">${w.gal.map(([s,c])=>`<figure><img src="${s}" alt="${esc(w.title)}" loading="lazy"></figure>`).join("")}</div>
+   <div class="gal-h"><h3>${esc(t("ui.gal"))}</h3><div class="gbtn"${w.gal.length<2?" hidden":""}><button data-g="-1" aria-label="${esc(t("ui.prev"))}">←</button><button data-g="1" aria-label="${esc(t("ui.next"))}">→</button></div></div>
+   <div class="gal" id="gal" tabindex="0">${w.gal.map(([s])=>`<figure><img src="${s}" alt="${esc(L(w.title))}" loading="lazy"></figure>`).join("")}</div>
   </div></section>`:""}
   <section class="band" style="padding-top:0"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:32px">
-   ${WORKS.filter(x=>x.id!==id).map(x=>`<button class="more" data-open="${x.id}"><i>→</i>下一个：${esc(x.title)}</button>`).join("")}
-   <a class="btn" href="#contact" data-close>联系我</a></div></section>`;
+   ${WORKS.filter(x=>x.id!==id).map(x=>`<button class="more" data-open="${x.id}"><i>→</i>${esc(t("ui.nextw")+L(x.title))}</button>`).join("")}
+   <a class="btn" href="#contact" data-close>${esc(t("ui.contact"))}</a></div></section>`;
   body.querySelectorAll(".gal img").forEach(i=>{const cap=()=>{if(i.naturalHeight)i.style.maxHeight=i.naturalHeight+"px"};i.complete?cap():i.addEventListener("load",cap)});
   cs.scrollTop=0;cs.classList.add("show");requestAnimationFrame(fit);document.body.classList.add("lock");
   if(push!==false&&location.hash!=="#"+id)history.pushState(null,"","#"+id);
@@ -403,7 +478,7 @@ function openCase(id,push){
 }
 function closeCase(push){
   if(!cs.classList.contains("show"))return;
-  cs.classList.remove("show");document.body.classList.remove("lock");
+  cs.classList.remove("show");document.body.classList.remove("lock");openId=null;
   if(push!==false&&WORKS.some(w=>"#"+w.id===location.hash))history.pushState(null,"","#works");
   if(lastFocus)lastFocus.focus({preventScroll:true});
 }
@@ -433,25 +508,19 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 ["works","skills","about","contact"].forEach(id=>spy.observe(document.getElementById(id)));
 
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fine=matchMedia("(pointer:fine)").matches;
-
-/* ---------- tilt + magnetic ---------- */
+/* ---------- magnetic buttons + language toggle ---------- */
+$("#lang").addEventListener("click",()=>{
+  lang=lang==="zh"?"en":"zh";try{localStorage.setItem("lang",lang)}catch(e){}
+  render();if(openId){const id=openId,y=cs.scrollTop;openCase(id,false);cs.scrollTop=y}
+  requestAnimationFrame(fit);
+});
 if(fine&&!reduce){
-  document.querySelectorAll(".media").forEach(m=>{
-    m.addEventListener("pointermove",e=>{const r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;m.style.setProperty("--ry",x*6+"deg");m.style.setProperty("--rx",-y*6+"deg")});
-    m.addEventListener("pointerleave",()=>{m.style.setProperty("--ry","0deg");m.style.setProperty("--rx","0deg")});
-  });
   document.querySelectorAll(".mag").forEach(b=>{
     b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
     b.addEventListener("pointerleave",()=>b.style.transform="");
   });
 }
 
-/* ---------- hand of cards ---------- */
-const HAND=[["eyecho","2025","img/eyecho-poster.jpg","","center 30%"],["yiyu","2025","img/yiyu-cover.png","yi",""],["push-to-kill","2026","img/ptk-cover.png","","22% center"],["bubble-snake","2026","img/bubble-title.webp","","50% 40%"]];
-const ang=[-12,-4,4,12],xs=[-1.15,-.38,.38,1.15];
-$("#deck").innerHTML=HAND.map(([id,y,src,cls,pos],i)=>{const w=WORKS.find(x=>x.id===id);return `<button class="card ${cls}" style="--i:${i};--a:${ang[i]};--x:${xs[i]}" data-open="${id}" aria-label="查看 ${esc(w.title)}"><img src="${src}" alt="" style="${pos?"object-position:"+pos:""}"><span class="cap"><b>${esc(w.title)}</b><small>${y} · ${esc(w.sub)}</small></span></button>`}).join("");
 const hero=$(".hero");
 /* ---------- tile field ---------- */
 {
