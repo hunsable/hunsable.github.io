@@ -55,8 +55,10 @@ html[lang=en] .name span{font-size:.24em}
 .field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 18% 22%,color-mix(in srgb,var(--hero) 85%,transparent),transparent 75%)}
 .hcopy{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;gap:24px clamp(24px,5vw,80px)}
-.who{font-size:clamp(16px,1.6vw,20px);color:var(--dim);margin:0 0 20px;max-width:24em}
-.who b{color:var(--ink);font-weight:500}
+.who{font-size:clamp(16px,1.6vw,20px);color:var(--dim);margin:0 0 24px;max-width:24em;line-height:1.45}
+.who b{display:block;color:var(--ink);font-weight:600;font-size:1.12em;margin-bottom:6px}
+.who span{display:block}
+@media(min-width:721px){.who b{white-space:nowrap}}
 .name{font-weight:900;font-size:clamp(60px,10vw,140px);letter-spacing:.02em;line-height:.95}
 .name span{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:.2em;letter-spacing:.42em;color:var(--dim);margin-top:1.3em}
 .side{padding-bottom:6px}
@@ -233,7 +235,7 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap
   <div class="hcopy">
     <h1 class="name" data-h="hero.name">周煜轩<span>HUNSABLE</span></h1>
     <div class="side">
-      <p class="who" data-h="hero.who"><b>开发 · 设计 · 策划</b> · 西南交通大学 / 利兹大学</p>
+      <p class="who" data-h="hero.who"><b>开发 · 设计 · 策划</b><span>西南交通大学 / 利兹大学</span></p>
       <div class="cta">
         <a class="btn fill mag" href="#works"><span data-t="hero.view">看作品</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
         <a class="btn mag" href="#contact" data-t="hero.contact">联系我</a>
@@ -306,14 +308,14 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap
 /* ---------- content (zh / en) ---------- */
 const T={
  zh:{"doc.title":"周煜轩 作品集","name":"周煜轩","nav.top":"回到顶部","nav.works":"作品","nav.skills":"技能","nav.about":"经历","nav.contact":"联系",
-  "hero.name":'周煜轩<span>HUNSABLE</span>',"hero.who":'<b>开发 · 设计 · 策划</b> · 西南交通大学 / 利兹大学',"hero.view":"看作品","hero.contact":"联系我",
+  "hero.name":'周煜轩<span>HUNSABLE</span>',"hero.who":'<b>开发 · 设计 · 策划</b><span>西南交通大学 / 利兹大学</span>',"hero.view":"看作品","hero.contact":"联系我",
   "works.h":"作品","skills.h":"技能","skills.p":"熟悉程序开发、视觉设计、影音制作与三维建模，能把一个想法从策划、实现一路做到最终呈现。",
   "about.h":"经历","about.facts":'<dt>姓名</dt><dd>周煜轩</dd><dt>性别</dt><dd>男</dd><dt>学校</dt><dd>西南交通大学<br>利兹大学 University of Leeds</dd><dt>专业</dt><dd>土木工程</dd><dt>兴趣方向</dt><dd>游戏程序、系统策划、技术美术、LLM 大模型</dd>',
   "contact.h":"联系我","contact.p":"感谢您抽出时间浏览我的作品。如有兴趣，欢迎通过以下方式与我联系，我会尽快回复。",
   "foot.c":"© 2026 周煜轩 Hunsable","foot.img":"作品图片均来自本人项目",
   "ui.close":"关闭","ui.view":"查看","ui.details":"查看详情 →","ui.project":"查看项目","ui.role":"我负责：","ui.gal":"画面","ui.prev":"上一张","ui.next":"下一张","ui.nextw":"下一个：","ui.contact":"联系我","ui.copy":"复制","ui.copied":"已复制 ✓","ui.art":"主视觉"},
  en:{"doc.title":"Yuxuan Zhou · Portfolio","name":"Yuxuan Zhou","nav.top":"Back to top","nav.works":"Work","nav.skills":"Skills","nav.about":"About","nav.contact":"Contact",
-  "hero.name":'Yuxuan Zhou<span>HUNSABLE</span>',"hero.who":'<b>Programming · Design · Systems</b> · Southwest Jiaotong University / University of Leeds',"hero.view":"View work","hero.contact":"Get in touch",
+  "hero.name":'Yuxuan Zhou<span>HUNSABLE</span>',"hero.who":'<b>Programming · Design · Systems</b><span>University of Leeds</span>',"hero.view":"View work","hero.contact":"Get in touch",
   "works.h":"Work","skills.h":"Skills","skills.p":"Comfortable across programming, visual design, video, audio and 3D modelling, taking an idea from concept through implementation to a finished piece.",
   "about.h":"About","about.facts":'<dt>Name</dt><dd>Yuxuan Zhou</dd><dt>Gender</dt><dd>Male</dd><dt>Universities</dt><dd>Southwest Jiaotong University<br>University of Leeds</dd><dt>Major</dt><dd>Civil Engineering</dd><dt>Interests</dt><dd>Game programming, systems design, technical art, large language models</dd>',
   "contact.h":"Get in touch","contact.p":"Thank you for taking the time to look through my work. If you are interested, please reach me through the channels below and I will reply as soon as I can.",
