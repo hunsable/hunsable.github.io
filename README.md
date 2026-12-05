@@ -1,6 +1,6 @@
 # 周煜轩 · 个人作品集
 
-线上地址：https://z15907417009-wq.github.io/hunsable.com/
+线上地址：https://hunsable.github.io
 
 纯静态网站，没有构建步骤：
 
